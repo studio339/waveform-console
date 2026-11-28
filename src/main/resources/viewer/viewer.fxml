@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="viewer.ViewerController" prefWidth="860" prefHeight="480">
+  <Label text="Capture length (samples)"/>
+  <ChoiceBox fx:id="length"/>
+  <Button text="Acquire" onAction="#nextCapture"/>
+  <Label text="Average width (samples)"/>
+  <TextField fx:id="width" text="9"/>
+  <Button text="Apply" onAction="#apply"/>
+  <Button text="Cancel" onAction="#cancel"/>
+  <Label fx:id="error" text=""/>
+  <LineChart fx:id="chart" prefHeight="210" animated="false" createSymbols="false">
+    <xAxis><NumberAxis label="Time (ms)" animated="false"/></xAxis>
+    <yAxis><NumberAxis label="Signal (V)" autoRanging="false" lowerBound="0" upperBound="2.5" tickUnit="0.5"/></yAxis>
+  </LineChart>
+  <Label fx:id="status" text="Applied average"/>
+</VBox>
